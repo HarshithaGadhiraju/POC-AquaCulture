@@ -1,0 +1,76 @@
+<div class="login-page">
+  <div class="login-left">
+    <div class="login-branding">
+      <svg class="brand-logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 12C2 12 5 5 12 5C19 5 22 12 22 12C22 12 19 19 12 19C5 19 2 12 2 12Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M19 5L22 2M19 19L22 22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <h1>AquaManager</h1>
+      <p>Professional Fish Tank Management System</p>
+    </div>
+    <div class="login-features">
+      <div class="feature-item">
+        <span class="feature-dot"></span>
+        Real-time tank monitoring
+      </div>
+      <div class="feature-item">
+        <span class="feature-dot"></span>
+        Water parameter tracking
+      </div>
+      <div class="feature-item">
+        <span class="feature-dot"></span>
+        Feeding &amp; maintenance schedules
+      </div>
+      <div class="feature-item">
+        <span class="feature-dot"></span>
+        Alerts &amp; activity history
+      </div>
+    </div>
+  </div>
+
+  <div class="login-right">
+    <div class="login-card">
+      <div class="login-card-header">
+        <h2>Sign In</h2>
+        <p>Enter your credentials to continue</p>
+      </div>
+      <form class="login-form" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none">
+              <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <input id="username" type="text" [(ngModel)]="username" name="username" placeholder="Enter username" autocomplete="username" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M7 11V7C7 5.67392 7.52678 4.40215 8.46447 3.46447C9.40215 2.52678 10.6739 2 12 2C13.3261 2 14.5979 2.52678 15.5355 3.46447C16.4732 4.40215 17 5.67392 17 7V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <input id="password" type="password" [(ngModel)]="password" name="password" placeholder="Enter password" autocomplete="current-password" />
+          </div>
+        </div>
+        @if (error) {
+          <div class="error-msg">{{ error }}</div>
+        }
+        <button type="submit" class="btn-login" [disabled]="loading">
+          {{ loading ? 'Signing in...' : 'Sign In' }}
+        </button>
+      </form>
+      <div class="demo-hint">
+        <span class="demo-label">Demo Credentials</span>
+        <div class="demo-credentials">
+          <div class="cred-row"><span class="cred-user">admin</span><span class="cred-sep">/</span><span class="cred-pass">admin123</span></div>
+          <div class="cred-row"><span class="cred-user">user1</span><span class="cred-sep">/</span><span class="cred-pass">user123</span></div>
+          <div class="cred-row"><span class="cred-user">user2</span><span class="cred-sep">/</span><span class="cred-pass">user123</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

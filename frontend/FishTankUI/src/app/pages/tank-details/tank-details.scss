@@ -1,0 +1,114 @@
+$primary-dark: #0a3d62;
+$primary: #1a6b9a;
+
+.details-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 2.5rem;
+
+  @media (max-width: 768px) { padding: 1.5rem 1rem; }
+}
+
+.details-header {
+  margin-bottom: 2rem;
+}
+
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: transparent;
+  border: 1.5px solid #e2e8f0;
+  color: #4a5568;
+  padding: 0.45rem 1rem;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 0.825rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+  transition: all 0.15s;
+
+  &:hover {
+    border-color: $primary;
+    color: $primary;
+    background: #edf2f7;
+  }
+}
+
+.tank-title {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  flex-wrap: wrap;
+
+  h2 {
+    margin: 0;
+    color: $primary-dark;
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+}
+
+.tank-id-label {
+  background: #edf2f7;
+  color: #718096;
+  padding: 0.25rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-family: monospace;
+}
+
+.status-badge {
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  &.badge-healthy { background: #f0fff4; color: #276749; border: 1px solid #c6f6d5; }
+  &.badge-warning { background: #fffbeb; color: #b7791f; border: 1px solid #fef3c7; }
+  &.badge-critical { background: #fff5f5; color: #c53030; border: 1px solid #fed7d7; }
+}
+
+.tabs-bar {
+  display: flex;
+  border-bottom: 2px solid #e2e8f0;
+  margin-bottom: 1.5rem;
+  overflow-x: auto;
+  gap: 0;
+
+  &::-webkit-scrollbar { height: 0; }
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  padding: 0.75rem 1.25rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: #718096;
+  font-weight: 500;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: color 0.15s, border-color 0.15s;
+
+  &:hover { color: $primary; }
+
+  &.active {
+    color: $primary-dark;
+    border-bottom-color: $primary-dark;
+    font-weight: 700;
+  }
+}
+
+.tab-panel {
+  background: #fff;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+  border: 1px solid #e2e8f0;
+}

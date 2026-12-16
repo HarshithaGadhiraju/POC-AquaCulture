@@ -1,0 +1,29 @@
+$primary-dark: #0a3d62;
+
+.tab-content { padding: 0; }
+
+.tab-title {
+  margin: 0 0 1.5rem;
+  color: $primary-dark;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.info-value {
+  font-size: 1rem;
+  color: $primary-dark;
+  font-weight: 700;
+
+  .unit { font-size: 0.75rem; color: #718096; font-weight: 500; }
+  &.mono { font-family: monospace; font-size: 0.9rem; }
+}

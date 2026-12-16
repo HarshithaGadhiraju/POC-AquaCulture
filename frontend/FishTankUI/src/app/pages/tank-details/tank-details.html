@@ -1,0 +1,32 @@
+<app-navbar />
+
+@if (tank) {
+  <div class="details-page">
+    <div class="details-header">
+      <button class="btn-back" (click)="goBack()">← Back to Dashboard</button>
+      <div class="tank-title">
+        <h2>{{ tank.name }}</h2>
+        <span class="tank-id-label">{{ tank.id }}</span>
+        <span class="status-badge" [class]="'badge-' + tank.status.toLowerCase()">{{ tank.status }}</span>
+      </div>
+    </div>
+
+    <div class="tabs-bar">
+      @for (tab of tabs; track tab; let i = $index) {
+        <button class="tab-btn" [class.active]="activeTab === i" (click)="activeTab = i">
+          {{ tab }}
+        </button>
+      }
+    </div>
+
+    <div class="tab-panel">
+      @switch (activeTab) {
+        @case (0) { <app-overview-tab [tank]="tank" /> }
+        @case (1) { <app-water-parameters-tab [tank]="tank" /> }
+        @case (2) { <app-fish-details-tab [tank]="tank" /> }
+        @case (3) { <app-feeding-maintenance-tab [tank]="tank" /> }
+        @case (4) { <app-alerts-history-tab [tank]="tank" /> }
+      }
+    </div>
+  </div>
+}

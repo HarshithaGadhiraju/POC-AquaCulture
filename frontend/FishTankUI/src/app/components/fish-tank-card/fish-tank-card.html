@@ -1,0 +1,36 @@
+<div class="tank-card" [class]="'status-' + tank.status.toLowerCase()">
+  <div class="card-header">
+    <div class="tank-type-icon">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="6" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M6 6V4M12 6V3M18 6V4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M7 13C8.5 11.5 10 13 11.5 11.5C13 10 14.5 12 16 11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="crop-start">
+      <span class="meta-label">Crop Start</span>
+      <span class="meta-value">{{ tank.cropStartDate }}</span>
+    </div>
+  </div>
+  <div class="card-body">
+    <h3 class="tank-name">{{ tank.name }}</h3>
+    <p class="tank-id">{{ tank.id }}</p>
+    <div class="tank-meta">
+      <div class="meta-item">
+        <span class="meta-label">Type</span>
+        <span class="meta-value">{{ tank.type }}</span>
+      </div>
+      <div class="meta-divider"></div>
+      <div class="meta-item">
+        <span class="meta-label">Fish</span>
+        <span class="meta-value">{{ tank.fishCount }}</span>
+      </div>
+      <div class="meta-divider"></div>
+      <div class="meta-item">
+        <span class="meta-label">Capacity</span>
+        <span class="meta-value">{{ tank.capacity }}L</span>
+      </div>
+    </div>
+  </div>
+  <button class="btn-view" (click)="viewDetails.emit(tank.id)">View Details</button>
+</div>

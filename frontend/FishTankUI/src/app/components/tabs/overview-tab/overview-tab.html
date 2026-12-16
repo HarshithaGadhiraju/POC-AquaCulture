@@ -1,0 +1,11 @@
+<div class="tab-content">
+  <h3 class="tab-title">Tank Overview</h3>
+  <div class="info-grid">
+    <app-info-card label="Tank Name"><span class="info-value">{{ tank.name }}</span></app-info-card>
+    <app-info-card label="Tank ID"><span class="info-value mono">{{ tank.id }}</span></app-info-card>
+    <app-info-card label="Type"><span class="info-value">{{ tank.type }}</span></app-info-card>
+    <app-info-card label="Capacity"><span class="info-value">{{ tank.capacity }} <span class="unit">Liters</span></span></app-info-card>
+    <app-info-card label="Fish Count"><span class="info-value">{{ tank.fishCount }} <span class="unit">Fish</span></span></app-info-card>
+    <app-info-card label="Status"><span class="status-val" [class]="'s-' + tank.status.toLowerCase()">{{ tank.status }}</span></app-info-card>
+  </div>
+</div>

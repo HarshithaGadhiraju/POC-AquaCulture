@@ -1,0 +1,44 @@
+@use '../../../../styles/tab-shared' as *;
+$primary-dark: #0a3d62;
+.table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid #e2e8f0; }
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th {
+    background: #f8fafc;
+    color: #718096;
+    padding: 0.75rem 1.25rem;
+    text-align: left;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  td {
+    padding: 0.875rem 1.25rem;
+    border-bottom: 1px solid #f0f4f8;
+    color: #2d3748;
+    font-size: 0.875rem;
+  }
+
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f8fafc; }
+}
+
+.species-cell { font-weight: 600; color: $primary-dark; }
+
+.health-badge {
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  &.h-excellent { background: #f0fff4; color: #276749; border: 1px solid #c6f6d5; }
+  &.h-good { background: #ebf8ff; color: #2b6cb0; border: 1px solid #bee3f8; }
+  &.h-fair { background: #fffbeb; color: #b7791f; border: 1px solid #fef3c7; }
+  &.h-poor { background: #fff5f5; color: #c53030; border: 1px solid #fed7d7; }
+}

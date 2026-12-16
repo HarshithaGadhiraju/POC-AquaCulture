@@ -1,0 +1,37 @@
+<app-navbar />
+
+<div class="dashboard">
+  <div class="dashboard-header">
+    <div class="header-text">
+      <h2>Welcome back, {{ user?.displayName }}</h2>
+      <p>Monitor and manage your aquarium systems</p>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-card">
+        <span class="stat-value">{{ tanks.length }}</span>
+        <span class="stat-label">Total Tanks</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <span>Fish Tanks</span>
+    <span class="count-pill">{{ tanks.length }}</span>
+  </div>
+
+  @if (tanks.length === 0) {
+    <div class="empty-state">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M2 12C2 12 5 5 12 5C19 5 22 12 22 12C22 12 19 19 12 19C5 19 2 12 2 12Z" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      <p>No fish tanks assigned to your account.</p>
+    </div>
+  } @else {
+    <div class="tanks-grid">
+      @for (tank of tanks; track tank.id) {
+        <app-fish-tank-card [tank]="tank" (viewDetails)="goToDetails($event)" />
+      }
+    </div>
+  }
+</div>

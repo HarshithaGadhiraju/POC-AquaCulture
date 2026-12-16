@@ -1,0 +1,10 @@
+<div class="tab-content">
+  <h3 class="tab-title">Water Parameters</h3>
+  <div class="info-grid">
+    <app-info-card label="Temperature"><span class="info-value">{{ tank.waterParams.temperature }}<span class="unit">°C</span></span></app-info-card>
+    <app-info-card label="pH Level"><span class="info-value">{{ tank.waterParams.ph }}</span></app-info-card>
+    <app-info-card label="Oxygen Level"><span class="info-value">{{ tank.waterParams.oxygen }}<span class="unit"> mg/L</span></span></app-info-card>
+    <app-info-card label="Ammonia Level"><span class="info-value">{{ tank.waterParams.ammonia }}<span class="unit"> ppm</span></span></app-info-card>
+    <app-info-card label="Water Quality"><span class="quality-val" [class]="'q-' + tank.waterParams.quality.toLowerCase()">{{ tank.waterParams.quality }}</span></app-info-card>
+  </div>
+</div>

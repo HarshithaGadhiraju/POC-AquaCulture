@@ -1,0 +1,13 @@
+<div class="tab-content">
+  <h3 class="tab-title">Feeding & Maintenance</h3>
+  <div class="info-grid">
+    <app-info-card label="Feeding Schedule"><span class="info-value">{{ tank.feeding.schedule }}</span></app-info-card>
+    <app-info-card label="Last Feeding"><span class="info-value">{{ tank.feeding.lastFeeding }}</span></app-info-card>
+    <app-info-card label="Next Feeding"><span class="info-value">{{ tank.feeding.nextFeeding }}</span></app-info-card>
+    <app-info-card label="Maintenance Status">
+      <span class="info-value maint" [class]="'m-' + tank.feeding.maintenanceStatus.toLowerCase().replace(' ', '-')">
+        {{ tank.feeding.maintenanceStatus }}
+      </span>
+    </app-info-card>
+  </div>
+</div>

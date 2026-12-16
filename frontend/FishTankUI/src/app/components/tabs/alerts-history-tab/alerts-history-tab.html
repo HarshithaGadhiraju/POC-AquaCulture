@@ -1,0 +1,42 @@
+<div class="tab-content">
+  <h3 class="tab-title">🔔 Alerts & History</h3>
+  <div class="sections-grid">
+    <div class="section">
+      <h4>⚠️ Recent Alerts</h4>
+      @if (tank.alerts.recentAlerts.length === 0) {
+        <p class="empty">No recent alerts. All good! ✅</p>
+      } @else {
+        @for (alert of tank.alerts.recentAlerts; track alert.date) {
+          <div class="alert-item" [class]="'alert-' + alert.severity">
+            <span class="alert-msg">{{ alert.message }}</span>
+            <span class="alert-date">{{ alert.date }}</span>
+          </div>
+        }
+      }
+    </div>
+    <div class="section">
+      <h4>🔧 Maintenance History</h4>
+      <ul class="log-list">
+        @for (item of tank.alerts.maintenanceHistory; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </div>
+    <div class="section">
+      <h4>📋 Activity Logs</h4>
+      <ul class="log-list">
+        @for (log of tank.alerts.activityLogs; track log) {
+          <li>{{ log }}</li>
+        }
+      </ul>
+    </div>
+    <div class="section">
+      <h4>📣 Notifications</h4>
+      <ul class="log-list notif">
+        @for (n of tank.alerts.notifications; track n) {
+          <li>{{ n }}</li>
+        }
+      </ul>
+    </div>
+  </div>
+</div>

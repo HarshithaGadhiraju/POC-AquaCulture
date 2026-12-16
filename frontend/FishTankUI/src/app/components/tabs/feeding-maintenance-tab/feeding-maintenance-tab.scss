@@ -1,0 +1,7 @@
+@use '../../../../styles/tab-shared' as *;
+
+.maint {
+  &.m-up-to-date { color: #155724; }
+  &.m-due-soon { color: #856404; }
+  &.m-overdue { color: #721c24; }
+}

@@ -1,0 +1,42 @@
+@use '../../../../styles/tab-shared' as *;
+
+.tab-content { padding: 1rem 0; }
+.sections-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+.section {
+  background: #f0f8ff;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  h4 { margin: 0 0 0.75rem; color: #0a3d62; font-size: 0.95rem; }
+}
+.alert-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+  &.alert-info { background: #cce5ff; color: #004085; }
+  &.alert-warning { background: #fff3cd; color: #856404; }
+  &.alert-critical { background: #f8d7da; color: #721c24; }
+  .alert-date { font-size: 0.75rem; opacity: 0.7; }
+}
+.empty { color: #888; font-size: 0.85rem; font-style: italic; }
+.log-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  li {
+    padding: 0.4rem 0;
+    border-bottom: 1px solid #d0e8f5;
+    font-size: 0.85rem;
+    color: #444;
+    &:last-child { border-bottom: none; }
+    &::before { content: '• '; color: #1a6b9a; }
+  }
+  &.notif li::before { content: '🔔 '; }
+}

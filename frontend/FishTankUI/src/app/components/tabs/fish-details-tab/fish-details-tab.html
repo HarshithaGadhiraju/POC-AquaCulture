@@ -1,0 +1,25 @@
+<div class="tab-content">
+  <h3 class="tab-title">Fish Details</h3>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Species</th>
+          <th>Count</th>
+          <th>Health</th>
+          <th>Age</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (fish of tank.fishDetails; track fish.species) {
+          <tr>
+            <td class="species-cell">{{ fish.species }}</td>
+            <td>{{ fish.count }}</td>
+            <td><span class="health-badge" [class]="'h-' + fish.health.toLowerCase()">{{ fish.health }}</span></td>
+            <td>{{ fish.ageMonths }} months</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
