@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
-import { MOCK_USERS } from './mock-data';
-import { User } from '../models/models';
+import { MOCK_USERS } from '../api/mock-data';
 
 const SESSION_KEY = 'ft_user';
 

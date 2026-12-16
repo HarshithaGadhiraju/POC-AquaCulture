@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TankService } from '../../core/services/tank.service';
 import { FishTank } from '../../core/models/models';
@@ -21,12 +21,15 @@ export class TankDetailsComponent implements OnInit {
 
   tabs = ['Overview', 'Water Parameters', 'Fish Details', 'Feeding & Maintenance', 'Alerts & History'];
 
-  constructor(private route: ActivatedRoute, private tankService: TankService, private router: Router) {}
+  constructor(private route: ActivatedRoute, private tankService: TankService, private router: Router, private cdr: ChangeDetectorRef) {}
 
   ngOnInit() {
     const id = this.route.snapshot.paramMap.get('id');
-    this.tank = id ? this.tankService.getTankById(id) : undefined;
-    if (!this.tank) this.router.navigate(['/dashboard']);
+    if (!id) { this.router.navigate(['/dashboard']); return; }
+    this.tankService.getTankById(id).subscribe({
+      next: tank => { this.tank = tank; this.cdr.detectChanges(); },
+      error: () => this.router.navigate(['/dashboard']),
+    });
   }
 
   goBack() {

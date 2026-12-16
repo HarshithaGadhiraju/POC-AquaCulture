@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 import { TankService } from '../../core/services/tank.service';
@@ -17,13 +17,16 @@ export class DashboardComponent implements OnInit {
   user: { username: string; displayName: string } | null = null;
   tanks: FishTank[] = [];
 
-  constructor(private auth: AuthService, private tankService: TankService, private router: Router) {
+  constructor(private auth: AuthService, private tankService: TankService, private router: Router, private cdr: ChangeDetectorRef) {
     this.user = this.auth.getUser();
   }
 
   ngOnInit() {
     if (!this.user) { this.router.navigate(['/login']); return; }
-    this.tanks = this.tankService.getTanksByUser(this.user.username);
+    this.tankService.getTanksByUser(this.user.username).subscribe({
+      next: tanks => { this.tanks = tanks; this.cdr.detectChanges(); },
+      error: err => console.error('API error:', err),
+    });
   }
 
   goToDetails(tankId: string) {

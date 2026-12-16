@@ -1,14 +1,19 @@
 import { Injectable } from '@angular/core';
-import { MOCK_TANKS } from './mock-data';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 import { FishTank } from '../models/models';
+
+const API_URL = 'http://localhost:5215/api/fishtanks';
 
 @Injectable({ providedIn: 'root' })
 export class TankService {
-  getTanksByUser(username: string): FishTank[] {
-    return MOCK_TANKS.filter(t => t.owner === username);
+  constructor(private http: HttpClient) {}
+
+  getTanksByUser(username: string): Observable<FishTank[]> {
+    return this.http.get<FishTank[]>(`${API_URL}?owner=${username}`);
   }
 
-  getTankById(id: string): FishTank | undefined {
-    return MOCK_TANKS.find(t => t.id === id);
+  getTankById(id: string): Observable<FishTank> {
+    return this.http.get<FishTank>(`${API_URL}/${id}`);
   }
 }
