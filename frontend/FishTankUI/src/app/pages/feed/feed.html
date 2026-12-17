@@ -1,0 +1,39 @@
+<app-navbar />
+<div class="feed-page">
+  <div class="page-header">
+    <h2>Feeding Schedule</h2>
+    <p>Feeding and maintenance status across all tanks</p>
+  </div>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Tank Name</th>
+          <th>Fish Type</th>
+          <th>Acres</th>
+          <th>Schedule</th>
+          <th>Last Feeding</th>
+          <th>Next Feeding</th>
+          <th>Maintenance</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows; track row.id) {
+          <tr>
+            <td>{{ row.name }}</td>
+            <td>{{ row.fishType }}</td>
+            <td>{{ row.acres }} Acres</td>
+            <td>{{ row.feeding.schedule }}</td>
+            <td>{{ row.feeding.lastFeeding }}</td>
+            <td>{{ row.feeding.nextFeeding }}</td>
+            <td>
+              <span class="badge" [class]="badgeClass(row.feeding.maintenanceStatus)">
+                {{ row.feeding.maintenanceStatus }}
+              </span>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

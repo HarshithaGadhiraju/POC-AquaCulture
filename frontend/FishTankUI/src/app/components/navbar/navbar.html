@@ -7,7 +7,13 @@
     </svg>
     <span class="brand-name">AquaManager</span>
   </div>
+
   @if (user()) {
+    <div class="navbar-links">
+      <a routerLink="/home" routerLinkActive="active">Home</a>
+      <a routerLink="/fish-tanks" routerLinkActive="active">Fish Tanks</a>
+      <a routerLink="/feed" routerLinkActive="active">Feed</a>
+    </div>
     <div class="navbar-user">
       <div class="user-avatar">{{ user()!.displayName.charAt(0).toUpperCase() }}</div>
       <span class="user-info">{{ user()!.displayName }}</span>

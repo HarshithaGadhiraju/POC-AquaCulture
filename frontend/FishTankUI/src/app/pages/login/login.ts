@@ -27,7 +27,7 @@ export class LoginComponent {
     setTimeout(() => {
       const ok = this.auth.login(this.username, this.password);
       this.loading = false;
-      if (ok) this.router.navigate(['/dashboard']);
+      if (ok) this.router.navigate(['/home']);
       else this.error = 'Invalid username or password.';
     }, 500);
   }

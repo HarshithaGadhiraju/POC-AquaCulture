@@ -5,6 +5,9 @@ public class FishTank
     public string Id { get; set; } = "";
     public string Name { get; set; } = "";
     public string Type { get; set; } = "";
+    public string FishType { get; set; } = "";
+    public double Acres { get; set; }
+    public double FeedCost { get; set; }
     public string Status { get; set; } = "";
     public string CropStartDate { get; set; } = "";
     public string Owner { get; set; } = "";

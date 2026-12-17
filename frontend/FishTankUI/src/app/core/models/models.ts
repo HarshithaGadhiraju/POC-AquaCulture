@@ -8,6 +8,8 @@ export interface FishTank {
   id: string;
   name: string;
   type: string;
+  fishType: string;
+  acres: number;
   status: 'Healthy' | 'Warning' | 'Critical';
   cropStartDate: string;
   owner: string;
@@ -32,6 +34,21 @@ export interface FishDetail {
   count: number;
   health: 'Excellent' | 'Good' | 'Fair' | 'Poor';
   ageMonths: number;
+}
+
+export interface FeedingRow {
+  id: string;
+  name: string;
+  fishType: string;
+  acres: number;
+  feeding: FeedingInfo;
+}
+
+export interface HomeRow {
+  id: string;
+  name: string;
+  cropStartDate: string;
+  feedCost: number;
 }
 
 export interface FeedingInfo {

@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
-using FishTankAPI.Data;
-using FishTankAPI.Models;
+using FishTankAPI.DTOs;
+using FishTankAPI.Interfaces;
 
 namespace FishTankAPI.Controllers;
 
@@ -8,17 +8,35 @@ namespace FishTankAPI.Controllers;
 [Route("api/[controller]")]
 public class FishTanksController : ControllerBase
 {
-    [HttpGet]
-    public ActionResult<IEnumerable<FishTank>> GetByUser([FromQuery] string owner)
+    private readonly IFishTankService _service;
+
+    public FishTanksController(IFishTankService service)
     {
-        var tanks = FishTankData.Tanks.Where(t => t.Owner == owner).ToList();
-        return Ok(tanks);
+        _service = service;
+    }
+
+    [HttpGet]
+    public ActionResult<IEnumerable<FishTankDto>> GetByUser([FromQuery] string owner)
+    {
+        return Ok(_service.GetByOwner(owner));
+    }
+
+    [HttpGet("feeding")]
+    public ActionResult<IEnumerable<FeedingRowDto>> GetFeeding([FromQuery] string owner)
+    {
+        return Ok(_service.GetFeedingByOwner(owner));
+    }
+
+    [HttpGet("home")]
+    public ActionResult<IEnumerable<HomeRowDto>> GetHomeData([FromQuery] string owner)
+    {
+        return Ok(_service.GetHomeDataByOwner(owner));
     }
 
     [HttpGet("{id}")]
-    public ActionResult<FishTank> GetById(string id)
+    public ActionResult<FishTankDto> GetById(string id)
     {
-        var tank = FishTankData.Tanks.FirstOrDefault(t => t.Id == id);
+        var tank = _service.GetById(id);
         return tank is null ? NotFound() : Ok(tank);
     }
 }

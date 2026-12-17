@@ -36,6 +36,25 @@ $primary-light: #a8d8f0;
   }
 }
 
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+
+  a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.4rem 1rem;
+    border-radius: 6px;
+    transition: background 0.15s, color 0.15s;
+
+    &:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    &.active { background: rgba(255,255,255,0.15); color: #fff; font-weight: 600; }
+  }
+}
+
 .navbar-user {
   display: flex;
   align-items: center;
@@ -76,10 +95,7 @@ $primary-light: #a8d8f0;
   font-weight: 500;
   transition: background 0.15s, color 0.15s, border-color 0.15s;
 
-  svg {
-    width: 15px;
-    height: 15px;
-  }
+  svg { width: 15px; height: 15px; }
 
   &:hover {
     background: rgba(255,255,255,0.1);

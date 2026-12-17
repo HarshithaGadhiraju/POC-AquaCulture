@@ -1,9 +1,12 @@
+using FishTankAPI.Interfaces;
+using FishTankAPI.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
         options.JsonSerializerOptions.PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase);
-builder.Services.AddOpenApi();
+
 builder.Services.AddCors(options =>
 {
     options.AddDefaultPolicy(policy =>
@@ -12,10 +15,9 @@ builder.Services.AddCors(options =>
               .AllowAnyMethod());
 });
 
-var app = builder.Build();
+builder.Services.AddScoped<IFishTankService, FishTankService>();
 
-if (app.Environment.IsDevelopment())
-    app.MapOpenApi();
+var app = builder.Build();
 
 app.UseCors();
 app.UseAuthorization();

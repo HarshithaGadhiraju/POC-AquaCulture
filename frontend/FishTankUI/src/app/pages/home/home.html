@@ -1,0 +1,48 @@
+<app-navbar />
+<div class="home-page">
+  <div class="welcome-section">
+    <h1 class="welcome-text">Welcome, {{ user?.displayName }}! 🐟</h1>
+  </div>
+
+  <div class="home-table-wrapper">
+    <div class="table-col">
+      <h3>Fish Tanks</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Tank Name</th>
+            <th>Crop Start Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of rows; track row.id) {
+            <tr>
+              <td>{{ row.name }}</td>
+              <td>{{ row.cropStartDate }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-col">
+      <h3>Latest Feed Cost</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Tank Name</th>
+            <th>Feed Cost (₹)</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of rows; track row.id) {
+            <tr>
+              <td>{{ row.name }}</td>
+              <td>₹ {{ row.feedCost | number }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

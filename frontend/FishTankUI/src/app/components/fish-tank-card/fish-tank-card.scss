@@ -7,7 +7,6 @@ $primary: #1a6b9a;
   padding: 1.5rem;
   box-shadow: 0 1px 6px rgba(0,0,0,0.07);
   border: 1px solid #e2e8f0;
-  border-left: 4px solid $primary;
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -18,8 +17,7 @@ $primary: #1a6b9a;
     transform: translateY(-2px);
   }
 
-  &.status-warning { border-left-color: #d69e2e; }
-  &.status-critical { border-left-color: #c53030; }
+
 }
 
 .card-header {
